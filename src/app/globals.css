@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #f4efe4;
+  --bg-surface: #f9f4ea;
+  --text-primary: #2f2824;
+  --text-secondary: #5b4c41;
+  --accent-olive: #7c8564;
+  --accent-clay: #b07a52;
+  --accent-stone: #c8b79f;
+  --ring-soft: #ddcfba;
+  --max-content: 1200px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-surface);
+  --color-muted: var(--text-secondary);
+  --color-accent-olive: var(--accent-olive);
+  --color-accent-clay: var(--accent-clay);
+  --color-accent-stone: var(--accent-stone);
+  --font-sans: var(--font-body-sans);
+  --font-serif: var(--font-heading-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-body-sans), sans-serif;
+  background:
+    radial-gradient(circle at 10% 15%, rgb(201 178 150 / 24%), transparent 42%),
+    radial-gradient(circle at 85% 85%, rgb(124 133 100 / 20%), transparent 48%),
+    linear-gradient(180deg, #fbf6ec 0%, #f4efe4 45%, #efe6d7 100%);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading-serif), serif;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: #221d19;
+  background: color-mix(in srgb, var(--accent-stone) 65%, white);
+}
+
+.page-shell {
+  width: min(100% - 2rem, var(--max-content));
+  margin-inline: auto;
 }
